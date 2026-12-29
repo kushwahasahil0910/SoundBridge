@@ -2,7 +2,6 @@ package com.soundbridge.service
 
 import com.soundbridge.core.Message
 import com.soundbridge.core.Quality
-import com.soundbridge.media.NowPlaying
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.sync.Mutex
@@ -16,7 +15,6 @@ data class SenderState(
     val receiverName: String = "",
     val level: Float = 0f,
     val captureBlocked: Boolean = false,
-    val nowPlaying: NowPlaying? = null,
     val remote: Message.ReceiverState? = null,
     val rttMs: Int = 0,
     val latencyMs: Int = 0,

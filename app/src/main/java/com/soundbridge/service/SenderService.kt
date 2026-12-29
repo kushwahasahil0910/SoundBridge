@@ -205,12 +205,10 @@ class SenderService : Service() {
         }
     }
 
+    /** Used to tell a blocked capture (silence while music plays) from a paused player. */
     private suspend fun watchMedia() {
         while (true) {
-            val now = media.nowPlaying()
-            // Without notification access, fall back to "is anything playing?" for blocked-capture detection.
-            playing = now?.playing ?: getSystemService(AudioManager::class.java).isMusicActive
-            AppBus.sender.update { it.copy(nowPlaying = now) }
+            playing = media.isPlaying()
             delay(1000)
         }
     }

@@ -16,13 +16,6 @@
 
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
-    <!-- Lets us show the name of the music app being controlled. -->
-    <queries>
-        <intent>
-            <action android:name="android.media.browse.MediaBrowserService" />
-        </intent>
-    </queries>
-
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
@@ -47,15 +40,5 @@
             android:name=".service.ReceiverService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
-
-        <service
-            android:name=".media.MediaListenerService"
-            android:exported="true"
-            android:label="SoundBridge playback control"
-            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
-            <intent-filter>
-                <action android:name="android.service.notification.NotificationListenerService" />
-            </intent-filter>
-        </service>
     </application>
 </manifest>
