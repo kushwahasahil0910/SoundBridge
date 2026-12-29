@@ -5,7 +5,9 @@ plugins {
 
 android {
     namespace = "com.soundbridge"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 } // required by Compose 1.13
+    }
 
     defaultConfig {
         applicationId = "com.soundbridge"
