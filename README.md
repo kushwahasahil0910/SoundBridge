@@ -14,7 +14,7 @@ Expect that the first build may show errors. Send the full error text back to ge
 
 ## Build
 **Android Studio:** use a version that supports Android Gradle plugin 9.5. Open this folder, let it sync,
-then *Build > Build APK(s)*. Needs JDK 17+ and Android SDK 37.
+then *Build > Build APK(s)*. Needs JDK 17+ and Android SDK 37.1.
 
 **Command line:** `./gradlew :core:test :app:assembleDebug` (set `ANDROID_HOME` first).
 
