@@ -26,8 +26,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { repository.current() }
     }
 
-    fun hasMediaAccess() = media.hasAccess()
-    fun transport(command: Transport) { notice.value = media.send(command) }
+    fun transport(command: Transport) = media.send(command)
     fun setName(value: String) = viewModelScope.launch { repository.setName(value) }
     fun setBitrate(value: Int) = viewModelScope.launch { repository.setBitrate(value) }
     fun setSilence(value: Boolean) = viewModelScope.launch { repository.setSilenceSender(value) }

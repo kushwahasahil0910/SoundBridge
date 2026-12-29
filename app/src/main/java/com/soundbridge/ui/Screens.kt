@@ -132,20 +132,10 @@ private fun SenderScreen(model: MainViewModel, onConnect: (ConnectTarget) -> Uni
         )
     }
 
-    var access by remember { mutableStateOf(model.hasMediaAccess()) }
-    LaunchedEffect(Unit) { while (true) { delay(1000); access = model.hasMediaAccess() } }
-    val context = LocalContext.current
     Section("Playback on this phone") {
-        val now = state.nowPlaying
-        if (!access) {
-            Text("Notification access is needed to control your music app.")
-            Button({ context.startActivity(Intent(AndroidSettings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }) { Text("Allow access") }
-        } else {
-            Text(now?.let { "${it.app}\n${it.title}" } ?: "Nothing playing")
-        }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
             OutlinedButton({ model.transport(Transport.PREVIOUS) }) { Text("Previous") }
-            Button({ model.transport(Transport.PLAY_PAUSE) }) { Text(if (now?.playing == true) "Pause" else "Play") }
+            Button({ model.transport(Transport.PLAY_PAUSE) }) { Text("Play / Pause") }
             OutlinedButton({ model.transport(Transport.NEXT) }) { Text("Next") }
         }
     }

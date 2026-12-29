@@ -32,8 +32,7 @@ Android 10 or newer.
 2. Phone B: plug in the speaker, open the app, **Start as Receiver > Start receiving**.
 3. Phone A: **Start as Sender**, then scan B's QR code (or tap B in the list and compare the 6-digit code).
 4. Phone A: accept the screen/audio capture prompt, then play music.
-5. Phone A: tap **Allow access** to enable Play/Pause/Next/Previous.
-   On Android 13+ a sideloaded app may show this as greyed out. Open *App info > ⋮ > Allow restricted settings*, then try again.
+5. Use Play/Pause, Next and Previous on Phone A. No extra permission is needed.
 
 ## Limits set by Android
 - **Sender screen lock:** Android 15 QPR1 and later stop media projection when the phone locks, which ends capture.
@@ -41,11 +40,12 @@ Android 10 or newer.
   The receiver is designed to play with its screen locked.
 - **Consent:** capture must be approved every time streaming starts.
 - **Blocked apps:** an app can forbid capture, and calls are not captured. The app warns when music is playing but only silence arrives.
-- **Media commands:** not every music app supports every command.
+- **Media commands:** sent like headset buttons; not every music app supports every one. The track title is not shown.
+- **Play Protect:** the app does not request notification access, because Play Protect can block sideloaded apps that do.
 - **Latency:** 100-200 ms is the target, not a measurement. Bluetooth output adds noticeably more.
 
 ## Design notes
-- Play, Pause, Next and Previous act directly on Phone A's media session, so they need no network round trip.
+- Play, Pause, Next and Previous are sent as media key events on Phone A, so they need no network round trip.
   Volume and mute travel to Phone B.
 - "Silence this phone" sets Phone A's media volume to 0 while streaming. If the receiver goes silent on your
   phone model, turn it off in Settings and use earphones on Phone A instead. If the app is force-closed, raise the volume by hand.
